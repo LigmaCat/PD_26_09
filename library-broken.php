@@ -1,28 +1,36 @@
 <?php
 
+require_once 'Book.php';
+
 $books = [
-    1 => [
-        'title' => 'The Great Gatsby',
-        'author' => 'F. Scott Fitzgerald',
-        'status' => 'available',
-    ],
-    2 => [
-        'title' => '1984',
-        'author' => 'George Orwell',
-        'status' => 'not available'
-    ],
-    3 => [
-        'title' => 'Pride and Prejudice',
-        'author' => 'Jane Austen',
-        'status' => 'available',
-    ]
+
+    1 =>[new book("The Great Gatsby", "F. Scott Fitzgerald", "available")],
+    2 =>[new book("1984", "George Orwell", "not availible")], 
+    3 =>[new book("Pride and Prejudice", "Jane Austen", "availible")], 
+
+    // 1 => [
+    //     'title' => 'The Great Gatsby',
+    //     'author' => 'F. Scott Fitzgerald',
+    //     'status' => 'available',
+    // ],
+    // 2 => [
+    //     'title' => '1984',
+    //     'author' => 'George Orwell',
+    //     'status' => 'not available'
+    // ],
+    // 3 => [
+    //     'title' => 'Pride and Prejudice',
+    //     'author' => 'Jane Austen',
+    //     'status' => 'available',
+    // ]
 ];
 
 function addBook(&$books) {
     $title = readline("Enter title: ");
     $author = readline("Enter author: ");
+    $status = readline("Enter status: ");
     
-    $books[] = ['title' => $title, 'author' => $author, 'status' => 'available'];
+    new book($title, $author, $status);
 }
 
 function deleteBook(&$books) {
@@ -31,7 +39,7 @@ function deleteBook(&$books) {
 }
 
 function displayBook($id, $book) {
-    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "// Status: ". $book['status'] . "\n\n";
+    echo $id->display;
 }
 
 function setStatus(&$book){
