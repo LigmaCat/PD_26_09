@@ -4,21 +4,25 @@ $books = [
     1 => [
         'title' => 'The Great Gatsby',
         'author' => 'F. Scott Fitzgerald',
+        'status' => 'available',
     ],
     2 => [
         'title' => '1984',
         'author' => 'George Orwell',
+        'status' => 'not available'
     ],
     3 => [
         'title' => 'Pride and Prejudice',
         'author' => 'Jane Austen',
+        'status' => 'available',
     ]
 ];
 
 function addBook(&$books) {
     $title = readline("Enter title: ");
     $author = readline("Enter author: ");
-    $books[] = ['title' => $title, 'author' => $author];
+    
+    $books[] = ['title' => $title, 'author' => $author, 'status' => 'available'];
 }
 
 function deleteBook(&$books) {
@@ -27,9 +31,13 @@ function deleteBook(&$books) {
 }
 
 function displayBook($id, $book) {
-    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "\n\n";
+    echo "ID: {$id} // Title: ". $book['title'] . " // Author: " . $book['author']. "// Status: ". $book['status'] . "\n\n";
 }
 
+function setStatus(&$book){
+    $status = readline("Set status: ");
+    $book['status'] = $status;
+}
 
 echo "\n\nWelcome to the Library\n";
 $continue = true;
@@ -40,7 +48,8 @@ do {
     echo "2 - show a book\n";
     echo "3 - add a book\n";
     echo "4 - delete a book\n";
-    echo "5 - quit\n\n";
+    echo "5 - set status\n";
+    echo "6 - quit\n\n";
     $choice = readline();
 
     switch ($choice) {
@@ -62,9 +71,14 @@ do {
             deleteBook($books);
             break;
         case 5:
+            $id = readline("Enter book id: ");
+            setStatus($books[$id]);
+            break;
+        case 6:
             echo "Goodbye!\n";
             $continue = false;
             break;
+        
         case 13:
             print_r($books); // hidden option to see full $books content
             break;
